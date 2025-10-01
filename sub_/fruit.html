@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>	fruit</title>
+	<!-- <link rel="stylesheet" type="javascript" href="../jquery-3.7.1.min.js"> -->
+	<script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <script type="text/javascript">
+		var score_counter = [0,0]
+	</script>
+    <style>
+        html{        
+            height: -webkit-fill-available;
+        }
+        body{
+            padding: 0px;
+            margin: 0px;
+            height: 100%;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #center{
+            height: 70%;
+            width: 60%;
+            /* background-color: red; */
+        }
+        #img{
+            height: 60%;
+        }
+        #ans{
+            height: 30%;
+            display: flex;
+            gap: 10%;
+            flex-wrap: wrap;
+            justify-content: center;
+
+        }
+        .ans_option{
+                width: 40%;
+                border-radius: 15px;
+                border: 1.5px solid black;
+                text-align: center;
+                display: flex;               /* Add */
+                align-items: center;         /* Add */
+                justify-content: center;     /* Add */
+                /* height: 60px;                Add: adjust as needed */
+        }
+        #score{
+            font-size: x-large;
+
+        }
+    </style>
+</head>
+<body>
+    <div id='score'> Score : 0 / 0</div>
+    <div id='center'>
+        <div id="img"></div>
+        <div id="ans">
+            <div class="ans_option"></div>
+            <div class="ans_option"></div>
+            <div class="ans_option"></div>
+            <div class="ans_option"></div>
+        </div>
+    </div>
+</body>
+<script type="text/javascript">
+			var dic = [
+			{
+				"pomme" : {
+					"s" : "female", 
+					"traduction" : "蘋果",
+					"img_src" : "../assets/pomme.jpg",
+				},
+				"banane" : {
+					"s" : "female", 
+					"traduction" : "香蕉",
+					"img_src" : "../assets/banane.jpg",
+				},
+				"orange" : {
+					"s" : "female", 
+					"traduction" : "柳橙",
+					"img_src" : "../assets/orange.jpg",
+				},
+				"fraise" : {
+					"s" : "female", 
+					"traduction" : "草莓",
+					"img_src" : "../assets/fraise.jpg",
+				},
+				"raisin" : {
+					"s" : "male",
+					"traduction" : "葡萄",
+					"img_src" : "../assets/raisin.jpg",
+				},
+				"citron" : {
+					"s" : "male",
+					"traduction" : "檸檬",
+					"img_src" : "../assets/citron.jpg",
+				},
+				"pêche" : {
+					"s" : "female", 
+					"traduction" : "桃子",
+					"img_src" : "../assets/pêche.jpg",
+				},
+				"ananas" : {
+					"s" : "male",
+					"traduction" : "鳳梨",
+					"img_src" : "../assets/ananas.jpg",
+				},
+				"pastèque" : {
+					"s" : "female", 
+					"traduction" : "西瓜",
+					"img_src" : "../assets/pastèque.jpg",
+				},
+				"kiwi" : {
+					"s" : "male",
+				"traduction" : "奇異果",
+				"img_src" : "../assets/kiwi.jpg",
+				}
+			}
+		]
+		if (score_counter == undefined){
+
+		}
+        function random_4() {
+            var fruits = Object.keys(dic[0]);
+            for (let i = fruits.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [fruits[i], fruits[j]] = [fruits[j], fruits[i]];
+            }
+            return fruits.slice(0, 4);
+        }
+
+		function generate() {
+            var fruits = random_4();
+            var answerIndex = Math.floor(Math.random() * 4);
+            var answer = fruits[answerIndex];
+            // Set the image
+            var imgSrc = dic[0][answer].img_src;
+            document.getElementById('img').innerHTML = '<img src="' + imgSrc + '" style="max-width:200px;" ans="' + answerIndex +'">';
+            // Set the answer options
+            var options = $('.ans_option');
+            for (var i = 0; i < 4; i++) {
+                options[i].textContent = fruits[i];
+                console.log(options[i]);
+                options[i].setAttribute('ans_id',i);
+            }
+            console.log(answer)
+        }
+        $(".ans_option").click(function(){
+            var id = $(this).attr('ans_id');
+            if (answer == id ){
+
+            }
+
+        });
+
+	$(function(){    
+        generate()
+    });
+
+</script>
+
+</html>
